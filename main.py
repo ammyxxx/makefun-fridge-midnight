@@ -1,21 +1,18 @@
-"""Fridge-at-midnight entry: write the final line to entry.txt and print it."""
-
+# midnight inspection, pickle compensation approved
+# the light passed; dignity took the two pickles and left
 import os
 from pathlib import Path
 
-# A midnight light check, paid out in pickles.
-ENTRY_TEXT = (
-    "At midnight I open the fridge to verify the light still works, "
-    "then leave with two pickles as my severance package."
-)
+cold_glow_confession = "At midnight I open the fridge to verify the light still works, then leave with two pickles as my severance package."
 
 
-def main() -> None:
-    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output")
-    output_dir.mkdir(parents=True, exist_ok=True)
-    (output_dir / "entry.txt").write_text(ENTRY_TEXT, encoding="utf-8")
-    print(ENTRY_TEXT)
+def raid_the_glow():
+    shelf_destination = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    shelf_destination.mkdir(parents=True, exist_ok=True)
+    with open(shelf_destination / "entry.txt", "w", encoding="utf-8") as pickle_jar:
+        pickle_jar.write(cold_glow_confession)
+    print(cold_glow_confession)
 
 
 if __name__ == "__main__":
-    main()
+    raid_the_glow()
